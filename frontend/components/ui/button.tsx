@@ -19,7 +19,7 @@ export function Button({
   const baseClasses = 'inline-flex items-center justify-center rounded-lg font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none'
   
   const variantClasses = {
-    primary: 'bg-primary-600 text-white hover:bg-primary-700',
+    primary: 'bg-primary-600 text-black hover:bg-primary-700',
     secondary: 'bg-gray-200 text-gray-900 hover:bg-gray-300',
     danger: 'bg-error-600 text-white hover:bg-error-700',
     ghost: 'text-gray-700 hover:bg-gray-100',

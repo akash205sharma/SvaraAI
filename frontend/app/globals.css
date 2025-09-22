@@ -1,12 +1,10 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 
 @layer base {
   * {
-    @apply border-border;
+    @apply border-gray-200;
   }
   
   body {
@@ -15,72 +13,6 @@
   
   html {
     scroll-behavior: smooth;
-  }
-}
-
-@layer components {
-  .btn {
-    @apply inline-flex items-center justify-center rounded-lg text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none;
-  }
-  
-  .btn-primary {
-    @apply btn bg-primary-600 text-white hover:bg-primary-700 px-4 py-2;
-  }
-  
-  .btn-secondary {
-    @apply btn bg-gray-200 text-gray-900 hover:bg-gray-300 px-4 py-2;
-  }
-  
-  .btn-danger {
-    @apply btn bg-error-600 text-white hover:bg-error-700 px-4 py-2;
-  }
-  
-  .btn-ghost {
-    @apply btn text-gray-700 hover:bg-gray-100 px-4 py-2;
-  }
-  
-  .input {
-    @apply flex h-10 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent disabled:cursor-not-allowed disabled:opacity-50;
-  }
-  
-  .textarea {
-    @apply flex min-h-[80px] w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent disabled:cursor-not-allowed disabled:opacity-50;
-  }
-  
-  .select {
-    @apply flex h-10 w-full items-center justify-between rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent disabled:cursor-not-allowed disabled:opacity-50;
-  }
-  
-  .card {
-    @apply rounded-lg border border-gray-200 bg-white shadow-sm;
-  }
-  
-  .badge {
-    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium;
-  }
-  
-  .badge-todo {
-    @apply badge bg-gray-100 text-gray-800;
-  }
-  
-  .badge-in-progress {
-    @apply badge bg-warning-100 text-warning-800;
-  }
-  
-  .badge-done {
-    @apply badge bg-success-100 text-success-800;
-  }
-  
-  .badge-low {
-    @apply badge bg-success-100 text-success-800;
-  }
-  
-  .badge-medium {
-    @apply badge bg-warning-100 text-warning-800;
-  }
-  
-  .badge-high {
-    @apply badge bg-error-100 text-error-800;
   }
 }
 
