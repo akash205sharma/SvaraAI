@@ -106,7 +106,7 @@ SvaraAI/
 
 1. **Clone the repository**
    ```bash
-   git clone <repository-url>
+   git clone 
    cd SvaraAI
    ```
 
@@ -319,38 +319,4 @@ npm install
 npm run build
 npm start
 ```
-
-### Docker Deployment (Optional)
-
-Create `Dockerfile` for both backend and frontend for containerized deployment.
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add some amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
-## 📝 License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
-
-## 🎯 Future Enhancements
-
-- **Real-time Collaboration** - WebSocket integration
-- **File Attachments** - Upload and manage files
-- **Team Management** - Multi-user project collaboration
-- **Advanced Analytics** - More detailed reporting
-- **Mobile App** - React Native application
-- **Email Notifications** - Task reminders and updates
-- **Calendar Integration** - Sync with external calendars
-- **API Documentation** - Swagger/OpenAPI documentation
-
-## 📞 Support
-
-For support, email support@svara-ai.com or create an issue in the repository.
-
 ---
-
-**Built with ❤️ by the SvaraAI Team**
