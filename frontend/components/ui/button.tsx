@@ -21,7 +21,7 @@ export function Button({
   const variantClasses = {
     primary: 'bg-primary-600 text-black hover:bg-primary-700',
     secondary: 'bg-gray-200 text-gray-900 hover:bg-gray-300',
-    danger: 'bg-error-600 text-white hover:bg-error-700',
+    danger: 'bg-red-600 text-white hover:bg-red-700',
     ghost: 'text-gray-700 hover:bg-gray-100',
   }
   

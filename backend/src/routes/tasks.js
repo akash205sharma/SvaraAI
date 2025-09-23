@@ -28,9 +28,9 @@ const taskValidation = [
     .optional()
     .isISO8601()
     .withMessage('Deadline must be a valid date'),
-  body('projectId')
-    .isMongoId()
-    .withMessage('Valid project ID is required')
+  // body('projectId')
+  //   .isMongoId()
+  //   .withMessage('Valid project ID is required')
 ];
 
 const statusUpdateValidation = [
