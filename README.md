@@ -1,5 +1,7 @@
 # SvaraAI - Task & Project Management System
 
+Demo video link: https://drive.google.com/file/d/1KHwG1tWiXI8DTJGNiTsmJ971s364F1yA/view?usp=sharing
+
 A modern, full-stack task and project management application built with Node.js, Express, MongoDB, Next.js 15, and TailwindCSS v4. Features include user authentication, project management, kanban boards with drag-and-drop functionality, and comprehensive analytics.
 
 ## 🚀 Features
