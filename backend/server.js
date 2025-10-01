@@ -1,14 +1,16 @@
-const express = require('express');
-const mongoose = require('mongoose');
-const cors = require('cors');
-const helmet = require('helmet');
-const rateLimit = require('express-rate-limit');
-const cookieParser = require('cookie-parser');
-require('dotenv').config();
+import express from 'express';
+import mongoose from 'mongoose';
+import cors from 'cors';
+import helmet from 'helmet';
+import rateLimit from 'express-rate-limit';
+import cookieParser from 'cookie-parser';
+import dotenv from 'dotenv';
 
-const authRoutes = require('./src/routes/auth');
-const projectRoutes = require('./src/routes/projects');
-const taskRoutes = require('./src/routes/tasks');
+dotenv.config();
+
+import authRoutes from './src/routes/auth.js';
+import projectRoutes from './src/routes/projects.js';
+import taskRoutes from './src/routes/tasks.js';
 
 const app = express();
 
@@ -74,4 +76,4 @@ app.listen(PORT, () => {
   console.log(`Environment: ${process.env.NODE_ENV || 'development'}`);
 });
 
-module.exports = app;
+export default app;

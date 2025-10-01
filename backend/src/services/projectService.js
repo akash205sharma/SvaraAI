@@ -1,8 +1,8 @@
-const Project = require('../models/Project');
-const Task = require('../models/Task');
+import Project from '../models/Project.js';
+import Task from '../models/Task.js';
 
-class ProjectService {
-  async createProject(projectData, userId) {
+// Project service functions
+export const createProject = async (projectData, userId) => {
     const project = new Project({
       ...projectData,
       createdBy: userId
@@ -12,9 +12,9 @@ class ProjectService {
     await project.populate('createdBy', 'name email');
     
     return project;
-  }
+  };
 
-  async getProjects(userId, options = {}) {
+export const getProjects = async (userId, options = {}) => {
     const { page = 1, limit = 10, sortBy = 'createdAt', sortOrder = 'desc' } = options;
     
     const skip = (page - 1) * limit;
@@ -40,9 +40,9 @@ class ProjectService {
         pages: Math.ceil(total / limit)
       }
     };
-  }
+  };
 
-  async getProjectById(projectId, userId) {
+export const getProjectById = async (projectId, userId) => {
     const project = await Project.findOne({ 
       _id: projectId, 
       createdBy: userId 
@@ -55,9 +55,9 @@ class ProjectService {
     }
 
     return project;
-  }
+  };
 
-  async updateProject(projectId, updateData, userId) {
+export const updateProject = async (projectId, updateData, userId) => {
     const project = await Project.findOneAndUpdate(
       { _id: projectId, createdBy: userId },
       updateData,
@@ -69,9 +69,9 @@ class ProjectService {
     }
 
     return project;
-  }
+  };
 
-  async deleteProject(projectId, userId) {
+export const deleteProject = async (projectId, userId) => {
     // Check if project exists and belongs to user
     const project = await Project.findOne({ 
       _id: projectId, 
@@ -89,9 +89,9 @@ class ProjectService {
     await Project.findByIdAndDelete(projectId);
 
     return { message: 'Project and associated tasks deleted successfully' };
-  }
+  };
 
-  async getProjectStats(userId) {
+export const getProjectStats = async (userId) => {
     const [totalProjects, projectsWithTasks, recentProjects] = await Promise.all([
       Project.countDocuments({ createdBy: userId }),
       Project.aggregate([
@@ -123,7 +123,4 @@ class ProjectService {
       projectsWithTasks: projectsWithTasks[0]?.count || 0,
       recentProjects
     };
-  }
-}
-
-module.exports = new ProjectService();
+  };

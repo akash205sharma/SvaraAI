@@ -1,7 +1,7 @@
-const express = require('express');
-const { body } = require('express-validator');
-const authController = require('../controllers/authController');
-const { authenticateToken } = require('../middleware/auth');
+import express from 'express';
+import { body } from 'express-validator';
+import * as authController from '../controllers/authController.js';
+import { authenticateToken } from '../middleware/auth.js';
 
 const router = express.Router();
 
@@ -37,4 +37,4 @@ router.post('/logout', authenticateToken, authController.logout);
 router.post('/refresh', authController.refreshToken);
 router.get('/me', authenticateToken, authController.getCurrentUser);
 
-module.exports = router;
+export default router;

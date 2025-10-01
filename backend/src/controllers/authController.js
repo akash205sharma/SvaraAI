@@ -1,8 +1,8 @@
-const { validationResult } = require('express-validator');
-const authService = require('../services/authService');
+import { validationResult } from 'express-validator';
+import * as authService from '../services/authService.js';
 
-class AuthController {
-  async signup(req, res) {
+// Auth controller functions
+export const signup = async (req, res) => {
     try {
       // Check for validation errors
       const errors = validationResult(req);
@@ -26,9 +26,9 @@ class AuthController {
         message: error.message || 'Signup failed'
       });
     }
-  }
+  };
 
-  async login(req, res) {
+export const login = async (req, res) => {
     try {
       // Check for validation errors
       const errors = validationResult(req);
@@ -52,9 +52,9 @@ class AuthController {
         message: error.message || 'Login failed'
       });
     }
-  }
+  };
 
-  async logout(req, res) {
+export const logout = async (req, res) => {
     try {
       const userId = req.user._id;
       await authService.logout(userId);
@@ -68,9 +68,9 @@ class AuthController {
         message: 'Logout failed'
       });
     }
-  }
+  };
 
-  async refreshToken(req, res) {
+export const refreshToken = async (req, res) => {
     try {
       const { refreshToken } = req.body;
       
@@ -92,9 +92,9 @@ class AuthController {
         message: error.message || 'Token refresh failed'
       });
     }
-  }
+  };
 
-  async getCurrentUser(req, res) {
+export const getCurrentUser = async (req, res) => {
     try {
       const userId = req.user._id;
       const user = await authService.getCurrentUser(userId);
@@ -109,7 +109,4 @@ class AuthController {
         message: error.message || 'User not found'
       });
     }
-  }
-}
-
-module.exports = new AuthController();
+  };

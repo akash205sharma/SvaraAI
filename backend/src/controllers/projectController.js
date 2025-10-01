@@ -1,8 +1,8 @@
-const { validationResult } = require('express-validator');
-const projectService = require('../services/projectService');
+import { validationResult } from 'express-validator';
+import * as projectService from '../services/projectService.js';
 
-class ProjectController {
-  async createProject(req, res) {
+// Project controller functions
+export const createProject = async (req, res) => {
     try {
       const errors = validationResult(req);
       if (!errors.isEmpty()) {
@@ -25,9 +25,9 @@ class ProjectController {
         message: error.message || 'Failed to create project'
       });
     }
-  }
+  };
 
-  async getProjects(req, res) {
+export const getProjects = async (req, res) => {
     try {
       const userId = req.user._id;
       const options = {
@@ -49,9 +49,9 @@ class ProjectController {
         message: error.message || 'Failed to retrieve projects'
       });
     }
-  }
+  };
 
-  async getProjectById(req, res) {
+export const getProjectById = async (req, res) => {
     try {
       const { id } = req.params;
       const userId = req.user._id;
@@ -69,9 +69,9 @@ class ProjectController {
         message: error.message || 'Failed to retrieve project'
       });
     }
-  }
+  };
 
-  async updateProject(req, res) {
+export const updateProject = async (req, res) => {
     try {
       const errors = validationResult(req);
       if (!errors.isEmpty()) {
@@ -97,9 +97,9 @@ class ProjectController {
         message: error.message || 'Failed to update project'
       });
     }
-  }
+  };
 
-  async deleteProject(req, res) {
+export const deleteProject = async (req, res) => {
     try {
       const { id } = req.params;
       const userId = req.user._id;
@@ -116,9 +116,9 @@ class ProjectController {
         message: error.message || 'Failed to delete project'
       });
     }
-  }
+  };
 
-  async getProjectStats(req, res) {
+export const getProjectStats = async (req, res) => {
     try {
       const userId = req.user._id;
       const stats = await projectService.getProjectStats(userId);
@@ -133,7 +133,4 @@ class ProjectController {
         message: error.message || 'Failed to retrieve project stats'
       });
     }
-  }
-}
-
-module.exports = new ProjectController();
+  };

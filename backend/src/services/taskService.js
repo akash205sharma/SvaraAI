@@ -1,8 +1,8 @@
-const Task = require('../models/Task');
-const Project = require('../models/Project');
+import Task from '../models/Task.js';
+import Project from '../models/Project.js';
 
-class TaskService {
-  async createTask(taskData, userId) {
+// Task service functions
+export const createTask = async (taskData, userId) => {
     // Verify project exists and belongs to user
     const project = await Project.findOne({ 
       _id: taskData.projectId, 
@@ -23,9 +23,9 @@ class TaskService {
     await task.populate('createdBy', 'name email');
     
     return task;
-  }
+  };
 
-  async getTasks(userId, filters = {}, options = {}) {
+export const getTasks = async (userId, filters = {}, options = {}) => {
     const { 
       page = 1, 
       limit = 20, 
@@ -92,9 +92,9 @@ class TaskService {
         pages: Math.ceil(total / limit)
       }
     };
-  }
+  };
 
-  async getTaskById(taskId, userId) {
+export const getTaskById = async (taskId, userId) => {
     const task = await Task.findOne({ 
       _id: taskId, 
       createdBy: userId 
@@ -107,9 +107,9 @@ class TaskService {
     }
 
     return task;
-  }
+  };
 
-  async updateTask(taskId, updateData, userId) {
+export const updateTask = async (taskId, updateData, userId) => {
     const task = await Task.findOneAndUpdate(
       { _id: taskId, createdBy: userId },
       updateData,
@@ -123,9 +123,9 @@ class TaskService {
     }
 
     return task;
-  }
+  };
 
-  async deleteTask(taskId, userId) {
+export const deleteTask = async (taskId, userId) => {
     const task = await Task.findOneAndDelete({ 
       _id: taskId, 
       createdBy: userId 
@@ -136,9 +136,9 @@ class TaskService {
     }
 
     return { message: 'Task deleted successfully' };
-  }
+  };
 
-  async getTasksByProject(projectId, userId) {
+export const getTasksByProject = async (projectId, userId) => {
     // Verify project belongs to user
     const project = await Project.findOne({ 
       _id: projectId, 
@@ -157,9 +157,9 @@ class TaskService {
     .sort({ status: 1, priority: -1, createdAt: -1 });
 
     return tasks;
-  }
+  };
 
-  async getTaskStats(userId) {
+export const getTaskStats = async (userId) => {
     const [
       totalTasks,
       tasksByStatus,
@@ -194,16 +194,13 @@ class TaskService {
       }, {}),
       overdueTasks
     };
-  }
+  };
 
-  async updateTaskStatus(taskId, status, userId) {
+export const updateTaskStatus = async (taskId, status, userId) => {
     const validStatuses = ['todo', 'in-progress', 'done'];
     if (!validStatuses.includes(status)) {
       throw new Error('Invalid status');
     }
 
-    return this.updateTask(taskId, { status }, userId);
-  }
-}
-
-module.exports = new TaskService();
+    return updateTask(taskId, { status }, userId);
+  };

@@ -1,10 +1,10 @@
-const request = require('supertest');
-const mongoose = require('mongoose');
-const app = require('../../server');
-const User = require('../models/User');
-const Project = require('../models/Project');
-const Task = require('../models/Task');
-const { generateAccessToken } = require('../config/jwt');
+import request from 'supertest';
+import mongoose from 'mongoose';
+import app from '../../server.js';
+import User from '../models/User.js';
+import Project from '../models/Project.js';
+import Task from '../models/Task.js';
+import { generateAccessToken } from '../config/jwt.js';
 
 describe('Tasks API', () => {
   let testUser;

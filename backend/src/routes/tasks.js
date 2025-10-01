@@ -1,7 +1,7 @@
-const express = require('express');
-const { body } = require('express-validator');
-const taskController = require('../controllers/taskController');
-const { authenticateToken } = require('../middleware/auth');
+import express from 'express';
+import { body } from 'express-validator';
+import * as taskController from '../controllers/taskController.js';
+import { authenticateToken } from '../middleware/auth.js';
 
 const router = express.Router();
 
@@ -52,4 +52,4 @@ router.put('/:id', taskValidation, taskController.updateTask);
 router.patch('/:id/status', statusUpdateValidation, taskController.updateTaskStatus);
 router.delete('/:id', taskController.deleteTask);
 
-module.exports = router;
+export default router;

@@ -1,4 +1,4 @@
-const mongoose = require('mongoose');
+import mongoose from 'mongoose';
 
 const projectSchema = new mongoose.Schema({
   name: {
@@ -37,4 +37,4 @@ projectSchema.virtual('taskCount', {
 // Ensure virtual fields are serialized
 projectSchema.set('toJSON', { virtuals: true });
 
-module.exports = mongoose.model('Project', projectSchema);
+export default mongoose.model('Project', projectSchema);

@@ -1,8 +1,8 @@
-const { validationResult } = require('express-validator');
-const taskService = require('../services/taskService');
+import { validationResult } from 'express-validator';
+import * as taskService from '../services/taskService.js';
 
-class TaskController {
-  async createTask(req, res) {
+// Task controller functions
+export const createTask = async (req, res) => {
     try {
       const errors = validationResult(req);
       if (!errors.isEmpty()) {
@@ -26,9 +26,9 @@ class TaskController {
         message: error.message || 'Failed to create task'
       });
     }
-  }
+  };
 
-  async getTasks(req, res) {
+export const getTasks = async (req, res) => {
     try {
       const userId = req.user._id;
       const filters = {
@@ -56,9 +56,9 @@ class TaskController {
         message: error.message || 'Failed to retrieve tasks'
       });
     }
-  }
+  };
 
-  async getTaskById(req, res) {
+export const getTaskById = async (req, res) => {
     try {
       const { id } = req.params;
       const userId = req.user._id;
@@ -76,9 +76,9 @@ class TaskController {
         message: error.message || 'Failed to retrieve task'
       });
     }
-  }
+  };
 
-  async updateTask(req, res) {
+export const updateTask = async (req, res) => {
     try {
       const errors = validationResult(req);
       if (!errors.isEmpty()) {
@@ -104,9 +104,9 @@ class TaskController {
         message: error.message || 'Failed to update task'
       });
     }
-  }
+  };
 
-  async deleteTask(req, res) {
+export const deleteTask = async (req, res) => {
     try {
       const { id } = req.params;
       const userId = req.user._id;
@@ -123,9 +123,9 @@ class TaskController {
         message: error.message || 'Failed to delete task'
       });
     }
-  }
+  };
 
-  async getTasksByProject(req, res) {
+export const getTasksByProject = async (req, res) => {
     try {
       const { projectId } = req.params;
       const userId = req.user._id;
@@ -143,9 +143,9 @@ class TaskController {
         message: error.message || 'Failed to retrieve project tasks'
       });
     }
-  }
+  };
 
-  async updateTaskStatus(req, res) {
+export const updateTaskStatus = async (req, res) => {
     try {
       const { id } = req.params;
       const { status } = req.body;
@@ -164,9 +164,9 @@ class TaskController {
         message: error.message || 'Failed to update task status'
       });
     }
-  }
+  };
 
-  async getTaskStats(req, res) {
+export const getTaskStats = async (req, res) => {
     try {
       const userId = req.user._id;
       const stats = await taskService.getTaskStats(userId);
@@ -181,7 +181,4 @@ class TaskController {
         message: error.message || 'Failed to retrieve task stats'
       });
     }
-  }
-}
-
-module.exports = new TaskController();
+  };

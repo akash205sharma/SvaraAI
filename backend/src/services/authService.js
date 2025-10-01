@@ -1,8 +1,8 @@
-const User = require('../models/User');
-const { generateAccessToken, generateRefreshToken, verifyRefreshToken } = require('../config/jwt');
+import User from '../models/User.js';
+import { generateAccessToken, generateRefreshToken, verifyRefreshToken } from '../config/jwt.js';
 
-class AuthService {
-  async signup(userData) {
+// Auth service functions
+export const signup = async (userData) => {
     const { name, email, password } = userData;
 
     // Check if user already exists
@@ -33,9 +33,9 @@ class AuthService {
       accessToken,
       refreshToken
     };
-  }
+  };
 
-  async login(email, password) {
+export const login = async (email, password) => {
     // Find user with password field included
     const user = await User.findOne({ email }).select('+password');
     if (!user) {
@@ -61,14 +61,14 @@ class AuthService {
       accessToken,
       refreshToken
     };
-  }
+  };
 
-  async logout(userId) {
+export const logout = async (userId) => {
     await User.findByIdAndUpdate(userId, { refreshToken: null });
     return { message: 'Logged out successfully' };
-  }
+  };
 
-  async refreshTokens(refreshToken) {
+export const refreshTokens = async (refreshToken) => {
     try {
       const decoded = verifyRefreshToken(refreshToken);
       
@@ -97,15 +97,12 @@ class AuthService {
     } catch (error) {
       throw new Error('Invalid refresh token');
     }
-  }
+  };
 
-  async getCurrentUser(userId) {
+export const getCurrentUser = async (userId) => {
     const user = await User.findById(userId);
     if (!user) {
       throw new Error('User not found');
     }
     return user.toJSON();
-  }
-}
-
-module.exports = new AuthService();
+  };

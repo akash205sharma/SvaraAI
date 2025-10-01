@@ -1,5 +1,5 @@
-const { verifyAccessToken } = require('../config/jwt');
-const User = require('../models/User');
+import { verifyAccessToken } from '../config/jwt.js';
+import User from '../models/User.js';
 
 const authenticateToken = async (req, res, next) => {
   try {
@@ -44,4 +44,4 @@ const optionalAuth = async (req, res, next) => {
   }
 };
 
-module.exports = { authenticateToken, optionalAuth };
+export { authenticateToken, optionalAuth };

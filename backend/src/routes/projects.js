@@ -1,7 +1,7 @@
-const express = require('express');
-const { body } = require('express-validator');
-const projectController = require('../controllers/projectController');
-const { authenticateToken } = require('../middleware/auth');
+import express from 'express';
+import { body } from 'express-validator';
+import * as projectController from '../controllers/projectController.js';
+import { authenticateToken } from '../middleware/auth.js';
 
 const router = express.Router();
 
@@ -29,4 +29,4 @@ router.get('/:id', projectController.getProjectById);
 router.put('/:id', projectValidation, projectController.updateProject);
 router.delete('/:id', projectController.deleteProject);
 
-module.exports = router;
+export default router;
